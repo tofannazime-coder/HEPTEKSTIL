@@ -1,0 +1,67 @@
+﻿@model HEPTEKSTIL.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-2">Giriş Yap</h2>
+
+                    <p class="text-center text-muted mb-4">
+                        HEP TEKSTİL hesabınıza giriş yapın.
+                    </p>
+
+                    <form asp-controller="Account" asp-action="Login" method="post" autocomplete="off">
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label">E-posta</label>
+                            <input asp-for="Email" class="form-control" placeholder="E-posta adresinizi giriniz"
+                                   autocomplete="off" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label">Şifre</label>
+                            <input asp-for="Password" type="password" class="form-control"
+                                   placeholder="Şifrenizi giriniz" autocomplete="new-password" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input asp-for="RememberMe" class="form-check-input" />
+                            <label asp-for="RememberMe" class="form-check-label">
+                                Beni Hatırla
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-dark w-100">
+                            Giriş Yap
+                        </button>
+
+                    </form>
+
+                    <p class="text-center mt-4 mb-0">
+                        Üye değil misiniz?
+                        <a asp-controller="Account" asp-action="Register">Üye Ol</a>
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

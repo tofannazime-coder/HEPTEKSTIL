@@ -1,0 +1,112 @@
+@model IEnumerable<HEPTEKSTIL.Models.Order>
+
+@{
+    ViewData["Title"] = "Siparişlerim";
+}
+
+<div class="container my-5">
+    <h2 class="mb-4">Siparişlerim</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Sipariş No</th>
+                        <th>Tarih</th>
+                        <th>Toplam Tutar</th>
+                        <th>Sipariş Durumu</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td>#@order.Id</td>
+
+                            <td>
+                                @order.OrderDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                            </td>
+
+                            <td>
+                                @order.TotalAmount.ToString("N2") ₺
+                            </td>
+
+                            <td>
+                                <span class="badge bg-secondary">
+                                    @order.OrderStatus
+                                </span>
+                            </td>
+
+                            <td>
+                                <a asp-action="OrderDetails" asp-route-id="@order.Id" class="btn btn-outline-dark btn-sm">
+                                    Detayları Gör
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <h5>Henüz bir siparişiniz bulunmuyor.</h5>
+
+            <p class="text-muted">
+                Ürünlerimizi keşfederek ilk siparişinizi oluşturabilirsiniz.
+            </p>
+
+            <a asp-controller="Product" asp-action="Index" class="btn btn-dark">
+                Alışverişe Başla
+            </a>
+        </div>
+    }
+
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="modal fade" id="orderSuccessModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg rounded-4 text-center p-4">
+
+                    <div class="mb-3">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle"
+                             style="width: 75px; height: 75px; background-color: #e8f3e9;">
+                            <i class="bi bi-check-lg text-success fs-1"></i>
+                        </div>
+                    </div>
+
+                    <h3 class="fw-bold mb-2">Siparişiniz İptal Edildi!</h3>
+
+                    <p class="text-muted mb-4">
+                        @TempData["Success"]
+                    </p>
+
+                    <button type="button" class="btn btn-dark rounded-pill px-5" data-bs-dismiss="modal">
+                        Tamam
+                    </button>
+
+                    <small class="text-muted mt-3">HEP TEKSTİL</small>
+
+                </div>
+            </div>
+        </div>
+    }
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var modalElement = document.getElementById("orderSuccessModal");
+
+            if (modalElement) {
+                var successModal = new bootstrap.Modal(modalElement);
+                successModal.show();
+            }
+        });
+    </script>
+
+</div>

@@ -1,0 +1,196 @@
+
+@model IEnumerable<HEPTEKSTIL.Models.Order>
+
+@{
+    ViewData["Title"] = "Sipariş Yönetimi";
+
+    var statuses = new[]
+    {
+        "Beklemede",
+        "Hazırlanıyor",
+        "Kargoya Verildi",
+        "Teslim Edildi",
+        "İptal Edildi"
+    };
+
+    var orders = Model?.ToList() ?? new List<HEPTEKSTIL.Models.Order>();
+
+    string GetStatusClass(string status) => status switch
+    {
+        "Beklemede" => "status-pending",
+        "Hazırlanıyor" => "status-preparing",
+        "Kargoya Verildi" => "status-shipped",
+        "Teslim Edildi" => "status-delivered",
+        "İptal Edildi" => "status-cancelled",
+        _ => "status-pending"
+    };
+}
+
+<link rel="stylesheet" href="~/css/admin-order.css" asp-append-version="true" />
+
+<div class="orders-page">
+    <div class="container">
+
+        <div class="orders-header">
+            <div>
+                <div class="eyebrow">HEP TEKSTİL / YÖNETİM</div>
+                <h2>Sipariş Yönetimi</h2>
+                <p>Mağazanızın siparişlerini tek ekrandan takip edin.</p>
+            </div>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+                <div class="summary-card">
+                    <div class="summary-label">Toplam Sipariş</div>
+                    <div class="summary-number">@orders.Count</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="summary-card">
+                    <div class="summary-label">Bekleyen Sipariş</div>
+                    <div class="summary-number">
+                        @orders.Count(x => x.OrderStatus == "Beklemede")
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="summary-card">
+                    <div class="summary-label">Teslim Edilen</div>
+                    <div class="summary-number">
+                        @orders.Count(x => x.OrderStatus == "Teslim Edildi")
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="orders-card">
+
+            <div class="orders-card-header">
+                <h5>Sipariş Listesi</h5>
+                <span class="orders-count">@orders.Count sipariş</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table orders-table">
+
+                    <thead>
+                        <tr>
+                            <th>Sipariş No</th>
+                            <th>Müşteri</th>
+                            <th>E-posta</th>
+                            <th>Sipariş Tarihi</th>
+                            <th>Toplam Tutar</th>
+                            <th>Durum</th>
+                            <th>Durum İşlemi</th>
+                            <th>Detay</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (orders.Any())
+                        {
+                            @foreach (var order in orders)
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="order-number">#@order.Id</span>
+                                    </td>
+
+                                    <td>
+                                        <span class="customer-name">@order.CustomerName</span>
+                                    </td>
+
+                                    <td>@order.CustomerEmail</td>
+
+                                    <td>
+                                        @order.OrderDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                                    </td>
+
+                                    <td>
+                                        <span class="order-price">
+                                            @order.TotalAmount.ToString("N2") ₺
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="status-badge @GetStatusClass(order.OrderStatus)">
+                                            @order.OrderStatus
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <form asp-controller="AdminOrder"
+                                              asp-action="UpdateStatus"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden" name="id" value="@order.Id" />
+
+                                            <select name="status"
+                                                    class="form-select form-select-sm status-select">
+
+                                                @foreach (var status in statuses)
+                                                {
+                                                    if (order.OrderStatus == status)
+                                                    {
+                                                        <option value="@status" selected>@status</option>
+                                                    }
+                                                    else
+                                                    {
+                                                        <option value="@status">@status</option>
+                                                    }
+                                                }
+
+                                            </select>
+
+                                            <button type="submit" class="btn btn-update">
+                                                Güncelle
+                                            </button>
+
+                                        </form>
+                                    </td>
+
+                                    <td>
+                                        <a asp-controller="AdminOrder"
+                                           asp-action="Details"
+                                           asp-route-id="@order.Id"
+                                           class="btn btn-outline-secondary btn-sm btn-details">
+                                            Detayları Gör
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8">
+                                    <div class="empty-orders">
+                                        <h5>Henüz sipariş bulunmuyor.</h5>
+                                        <p>Yeni siparişler burada görüntülenecek.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,250 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HEPTEKSTIL</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/HEPTEKSTIL.styles.css" asp-append-version="true" />
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+            <div class="container">
+
+                <!-- Mağaza logosu ve adı -->
+                <a class="navbar-brand fw-bold fs-3" asp-controller="Home" asp-action="Index">
+                    HEP TEKSTİL
+                </a>
+
+                <!-- Mobil menü butonu -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar" aria-expanded="false" aria-label="Menüyü aç">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Menü bağlantıları -->
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                Ana Sayfa
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index" asp-fragment="categories">
+                                Kategoriler
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Product" asp-action="Index">
+                                Ürünlerimiz
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="About">
+                                Hakkımızda
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Contact">
+                                İletişim
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Arama alanı -->
+                    <form class="d-flex" asp-controller="Product" asp-action="Index" method="get" role="search">
+                        <input class="form-control form-control-sm me-2" type="search" name="searchTerm"
+                               placeholder="Ürün ara..." aria-label="Ürün ara" />
+
+                        <button class="btn btn-sm btn-outline-dark" type="submit">
+                            Ara
+                        </button>
+                    </form>
+
+                    <!-- Sepet ve kullanıcı menüsü -->
+                    <div class="d-flex align-items-center gap-2 ms-3 flex-nowrap">
+
+                        <a asp-controller="Cart" asp-action="Index" class="btn btn-sm btn-outline-dark px-3">
+                            🛒 Sepetim
+                        </a>
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-outline-dark dropdown-toggle" type="button"
+                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                    Hesabım
+                                </button>
+
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <span class="dropdown-item-text text-muted">
+                                            Hesabım
+                                        </span>
+                                    </li>
+                                    <li>
+                                        <hr class="dropdown-divider" />
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Account" asp-action="MyOrders">
+                                            Siparişlerim
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Favorite" asp-action="Index">
+                                            ♡ Favorilerim
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="dropdown-item" data-bs-toggle="modal"
+                                                data-bs-target="#logoutModal">
+                                            Çıkış Yap
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-sm btn-outline-dark px-3">
+                                Giriş Yap
+                            </a>
+
+                            <a asp-controller="Account" asp-action="Register" class="btn btn-sm btn-outline-dark px-3">
+                                Kayıt Ol
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+    
+
+    <!-- Footer -->
+    <footer class="hep-footer">
+        <div class="container py-5">
+            <div class="row g-4">
+
+                <!-- Mağaza bilgileri -->
+                <div class="col-md-4">
+                    <h4 class="footer-brand">HEP TEKSTİL</h4>
+                    <p class="footer-text">
+                        Tarzınızı yansıtan parçalarla gardırobunuza
+                        şıklık katın. Bizi tercih ettiğiniz için teşekkür ederiz.
+                    </p>
+                </div>
+
+                <!-- Hızlı bağlantılar -->
+                <div class="col-md-4">
+                    <h5 class="footer-title">Hızlı Bağlantılar</h5>
+                    <ul class="footer-links">
+                        <li><a asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                        <li><a asp-controller="Product" asp-action="Index">Ürünlerimiz</a></li>
+                        <li><a asp-controller="Home" asp-action="About">Hakkımızda</a></li>
+                        <li><a asp-controller="Home" asp-action="Contact">İletişim</a></li>
+                        <li><a asp-controller="Home" asp-action="Privacy">Gizlilik Politikası</a></li>
+                    </ul>
+                </div>
+
+                
+                <!-- İletişim bilgileri -->
+                <div class="col-md-4">
+                    <h5 class="footer-title">Bize Ulaşın</h5>
+
+                    <ul class="footer-contact">
+                        <li>
+                            📍 Bayrampaşa / İstanbul
+                        </li>
+
+                        <li>
+                            📞 <a href="tel:+905333454555">
+                            0533 345 45 55
+                        </a>
+                    </li>
+
+                    <li>
+                        💬 <a href="https://wa.me/905333454555" target="_blank" rel="noopener noreferrer">
+                        WhatsApp üzerinden bize ulaşın
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+
+    </div>
+
+    <hr class="footer-divider" />
+
+    <div class="text-center footer-bottom">
+        © @DateTime.Now.Year HEP TEKSTİL. Tüm hakları saklıdır.
+    </div>
+</div>
+</footer>
+
+
+
+
+<!-- Çıkış Onay Penceresi -->
+<div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+
+            <div class="modal-body text-center p-4">
+
+                <div class="mb-3">
+                    <i class="bi bi-box-arrow-right" style="font-size: 40px; color: #8b7355;"></i>
+                </div>
+
+                <h5 class="mb-2" id="logoutModalLabel">
+                    Çıkış yapmak üzeresiniz
+                </h5>
+
+                <p class="text-muted mb-4">
+                    Oturumunuzu sonlandırmak istediğinizden emin misiniz?
+                </p>
+
+                <div class="d-flex justify-content-center gap-2">
+
+                    <button type="button" class="btn auth-btn px-4" data-bs-dismiss="modal">
+                        Vazgeç
+                    </button>
+
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="btn px-4" style="background-color: #594735; color: white;">
+                            Evet, çıkış yap
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

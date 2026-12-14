@@ -1,0 +1,130 @@
+@{
+    ViewData["Title"] = "İletişim";
+}
+
+<style>
+    .contact-page {
+        background: #faf8f4;
+        padding: 65px 20px;
+        border-radius: 24px;
+    }
+
+    .contact-label {
+        color: #a1845c;
+        letter-spacing: 5px;
+        font-size: 13px;
+    }
+
+    .contact-title {
+        color: #29251f;
+        font-size: clamp(38px, 6vw, 58px);
+        font-weight: 600;
+        letter-spacing: 2px;
+    }
+
+    .contact-description {
+        color: #777168;
+        max-width: 520px;
+        line-height: 1.9;
+        margin: 18px auto 0;
+    }
+
+    .contact-info {
+        background: white;
+        border: 1px solid #eee9e1;
+        border-radius: 16px;
+        padding: 28px;
+        height: 100%;
+        transition: transform .2s ease;
+    }
+
+    .contact-info:hover {
+        transform: translateY(-4px);
+    }
+
+    .contact-info h5 {
+        color: #927653;
+        font-size: 13px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+    }
+
+    .contact-info p,
+    .contact-info a {
+        color: #302c26;
+        font-size: 16px;
+        text-decoration: none;
+        margin-bottom: 0;
+    }
+
+    .contact-info a:hover {
+        color: #a1845c;
+    }
+
+    .contact-bottom {
+        color: #8b8378;
+        letter-spacing: 1px;
+        font-size: 13px;
+    }
+</style>
+
+<section class="container my-5">
+    <div class="contact-page">
+
+        <div class="text-center mb-5">
+            <p class="contact-label mb-3">HEP TEKSTİL</p>
+
+            <h1 class="contact-title">Bizimle İletişime Geçin</h1>
+
+            <p class="contact-description">
+                Sorularınız, önerileriniz ve siparişleriniz hakkında
+                bizimle iletişime geçebilirsiniz.
+                Size yardımcı olmaktan mutluluk duyarız.
+            </p>
+        </div>
+
+        <div class="row g-3 justify-content-center">
+
+            <div class="col-md-6 col-lg-5">
+                <div class="contact-info">
+                    <h5>Telefon</h5>
+                    <a href="tel:+905333454555">0533 345 45 55</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-5">
+                <div class="contact-info">
+                    <h5>E-posta</h5>
+                    <a href="mailto:info@heptekstil.com.tr">
+                        info@heptekstil.com.tr
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-5">
+                <div class="contact-info">
+                    <h5>Instagram</h5>
+                    <a href="https://www.instagram.com/hep.tekstil/" target="_blank" rel="noopener noreferrer">
+                        Instagram hesabımızı ziyaret edin
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-5">
+                <div class="contact-info">
+                    <h5>Adres</h5>
+                    <p>Bayrampaşa / İstanbul</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5">
+            <p class="contact-bottom mb-0">
+                HEP TEKSTİL · TARZINIZIN BİR PARÇASI
+            </p>
+        </div>
+
+    </div>
+</section>

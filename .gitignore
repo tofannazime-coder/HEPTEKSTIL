@@ -1,0 +1,22 @@
+# Visual Studio ve VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Derleme dosyaları
+bin/
+obj/
+
+# Gizli ve yerel ayarlar
+appsettings.Development.json
+secrets.json
+
+# Veritabanı dosyaları
+*.sqlite
+*.sqlite3
+*.db
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db

@@ -1,0 +1,144 @@
+
+@model HEPTEKSTIL.ViewModels.PaymentViewModel
+
+@{
+    ViewData["Title"] = "Ödeme";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-md-5">
+
+                    <h2 class="fw-bold mb-2">Ödeme Yöntemi</h2>
+                    <p class="text-muted mb-4">
+                        Siparişiniz için ödeme yönteminizi seçin.
+                    </p>
+
+                    <form asp-controller="Checkout"
+                          asp-action="Payment"
+                          method="post">
+
+                        <div class="border rounded-3 p-3 mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       asp-for="PaymentMethod"
+                                       value="Kredi/Banka Kartı"
+                                       id="cardPayment"
+                                       checked />
+
+                                <label class="form-check-label fw-semibold"
+                                       for="cardPayment">
+                                    Kredi / Banka Kartı
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="cardFields" class="mb-4">
+
+                            <div class="mb-3">
+                                <label asp-for="CardHolderName"
+                                       class="form-label">
+                                    Kart Üzerindeki İsim
+                                </label>
+                                <input asp-for="CardHolderName"
+                                       class="form-control"
+                                       placeholder="Ad Soyad" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="CardNumber"
+                                       class="form-label">
+                                    Kart Numarası
+                                </label>
+                                <input asp-for="CardNumber"
+                                       class="form-control"
+                                       placeholder="0000 0000 0000 0000"
+                                       maxlength="19"
+                                       autocomplete="off" />
+                            </div>
+
+                            <div class="row">
+                                <div class="col-6 mb-3">
+                                    <label asp-for="ExpiryDate"
+                                           class="form-label">
+                                        Son Kullanma Tarihi
+                                    </label>
+                                    <input asp-for="ExpiryDate"
+                                           class="form-control"
+                                           placeholder="AA/YY"
+                                           maxlength="5"
+                                           autocomplete="off" />
+                                </div>
+
+                                <div class="col-6 mb-3">
+                                    <label asp-for="CVV"
+                                           class="form-label">
+                                        CVV
+                                    </label>
+                                    <input asp-for="CVV"
+                                           class="form-control"
+                                           placeholder="000"
+                                           maxlength="4"
+                                           autocomplete="off" />
+                                </div>
+                            </div>
+
+                            <div class="alert alert-info small mb-0">
+                                Bu ekran eğitim amaçlı bir demo ödeme ekranıdır.
+                                Gerçek ödeme alınmaz ve kart bilgileri kaydedilmez.
+                            </div>
+                        </div>
+
+                        <div class="border rounded-3 p-3 mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       asp-for="PaymentMethod"
+                                       value="Kapıda Ödeme"
+                                       id="cashPayment" />
+
+                                <label class="form-check-label fw-semibold"
+                                       for="cashPayment">
+                                    Kapıda Ödeme
+                                </label>
+                            </div>
+                            <small class="text-muted ms-4">
+                                Ödemeyi ürün teslim edilirken yapabilirsiniz.
+                            </small>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-dark w-100 py-3">
+                            Ödemeyi Tamamla
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const cardPayment = document.getElementById("cardPayment");
+        const cashPayment = document.getElementById("cashPayment");
+        const cardFields = document.getElementById("cardFields");
+
+        function toggleCardFields() {
+            cardFields.style.display =
+                cardPayment.checked ? "block" : "none";
+        }
+
+        cardPayment.addEventListener("change", toggleCardFields);
+        cashPayment.addEventListener("change", toggleCardFields);
+
+        toggleCardFields();
+    </script>
+}

@@ -1,0 +1,28 @@
+﻿
+@model HEPTEKSTIL.Models.Order
+
+<div class="container text-center py-5">
+    <div class="mb-4">
+        <h1 class="text-success">Siparişiniz Alındı!</h1>
+        <p class="lead">Bizi tercih ettiğiniz için teşekkür ederiz.</p>
+    </div>
+
+    <div class="card shadow-sm mx-auto p-4" style="max-width: 500px;">
+        <h4>Sipariş Bilgileri</h4>
+
+        <p><strong>Sipariş No:</strong> @Model.Id</p>
+        <p><strong>Ad Soyad:</strong> @Model.CustomerName</p>
+        <p><strong>Sipariş Tarihi:</strong> @Model.OrderDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</p>
+        <p><strong>Sipariş Durumu:</strong> @Model.OrderStatus</p>
+        <p><strong>Ödeme Yöntemi:</strong> @Model.PaymentMethod</p>
+
+        <hr />
+
+        <h5>Toplam Tutar</h5>
+        <h3>@Model.TotalAmount.ToString("N2") ₺</h3>
+    </div>
+
+    <a asp-controller="Home" asp-action="Index" class="btn btn-dark mt-4">
+        Alışverişe Devam Et
+    </a>
+</div>

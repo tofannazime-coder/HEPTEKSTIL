@@ -1,0 +1,108 @@
+@model IEnumerable<HEPTEKSTIL.DTOs.ProductDto>
+
+@{
+    ViewData["Title"] = "Tüm Ürünler";
+
+    var favoriteProductIds = ViewBag.FavoriteProductIds as List<int>
+        ?? new List<int>();
+}
+
+<div class="container my-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Tüm Ürünler</h1>
+        <p class="text-muted">HEP TEKSTİL koleksiyonunu keşfet.</p>
+    </div>
+
+    <!-- Ürün arama, kategori filtreleme ve sıralama -->
+    <form asp-controller="Product" asp-action="Index" method="get" class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <input type="text" name="searchTerm" value="@ViewBag.SearchTerm" class="form-control"
+                   placeholder="Ürün ara..." />
+        </div>
+
+        <div class="col-md-3">
+            <select name="categoryId" class="form-select">
+                <option value="">Tüm Kategoriler</option>
+
+                @foreach (var category in ViewBag.Categories)
+                {
+                    <option value="@category.Id" selected="@(ViewBag.SelectedCategoryId == category.Id)">
+                        @category.Name
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <select name="sortOrder" class="form-select">
+                <option value="">Varsayılan Sıralama</option>
+                <option value="price_asc" selected="@(ViewBag.SortOrder == "price_asc")">
+                    Fiyat: Artan
+                </option>
+                <option value="price_desc" selected="@(ViewBag.SortOrder == "price_desc")">
+                    Fiyat: Azalan
+                </option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-dark w-100">
+                Filtrele
+            </button>
+        </div>
+
+    </form>
+
+    <!-- Ürün kartları -->
+    <div class="row g-4">
+
+        @foreach (var product in Model)
+        {
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="product-card h-100 position-relative">
+
+                    <!-- Favorilere ekle / çıkar -->
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <form asp-controller="Favorite" asp-action="Toggle" method="post"
+                              class="position-absolute top-0 end-0 m-2" style="z-index: 2;">
+
+                            <input type="hidden" name="productId" value="@product.Id" />
+
+                            <input type="hidden" name="returnUrl"
+                                   value="@($"{Context.Request.Path}{Context.Request.QueryString}")" />
+
+                            <button type="submit" class="btn btn-light rounded-circle shadow-sm"
+                                    title="Favorilere ekle veya çıkar" aria-label="Favorilere ekle veya çıkar">
+                                <span class="text-danger fs-5">
+                                    @(favoriteProductIds.Contains(product.Id) ? "♥" : "♡")
+                                </span>
+                            </button>
+                        </form>
+                    }
+
+                    <a asp-controller="Product" asp-action="Details" asp-route-id="@product.Id"
+                       class="text-decoration-none text-dark">
+
+                        <img src="@product.ImageUrl" alt="@product.Name"
+                             style="width:100%; height:220px; object-fit:contain; display:block;" />
+
+                        <div class="p-3">
+                            <h5>@product.Name</h5>
+                            <p class="text-muted">@product.CategoryName</p>
+                            <strong>@product.Price.ToString("N2") ₺</strong>
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

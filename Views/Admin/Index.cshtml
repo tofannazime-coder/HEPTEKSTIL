@@ -1,0 +1,61 @@
+
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+}
+
+<div class="container my-5">
+    <h2 class="mb-2">Yönetim Paneli</h2>
+    <p class="text-muted mb-4">
+        HEP TEKSTİL mağaza yönetim paneline hoş geldiniz.
+    </p>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 p-4">
+                <h5>Ürün Yönetimi</h5>
+                <p>Mağazadaki ürünleri yönetin.</p>
+                <a asp-controller="AdminProduct"
+                   asp-action="Index"
+                   class="btn btn-outline-dark mt-auto">
+                    Ürünleri Yönet
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 p-4">
+                <h5>Kategori Yönetimi</h5>
+                <p>Ürün kategorilerini yönetin.</p>
+                <a asp-controller="AdminCategory"
+                   asp-action="Index"
+                   class="btn btn-outline-dark mt-auto">
+                    Kategorileri Yönet
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 p-4">
+                <h5>Sipariş Yönetimi</h5>
+                <p>Müşteri siparişlerini görüntüleyin.</p>
+                <a asp-controller="AdminOrder"
+                   asp-action="Index"
+                   class="btn btn-outline-dark mt-auto">
+                    Siparişleri Yönet
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 p-4">
+                <h5>Kupon Yönetimi</h5>
+                <p>İndirim kuponları oluşturun ve yönetin.</p>
+                <a asp-controller="Coupon"
+                   asp-action="Index"
+                   class="btn btn-outline-dark mt-auto">
+                    Kuponları Yönet
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,172 @@
+@model List<HEPTEKSTIL.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Sepetim";
+}
+
+<div class="container my-5">
+    <h2 class="fw-bold mb-4">Sepetim</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <h4>Sepetiniz şu anda boş.</h4>
+            <p class="text-muted">Alışverişe devam ederek sepetinize ürün ekleyebilirsiniz.</p>
+
+            <a asp-controller="Home" asp-action="Index" class="btn btn-dark">
+                Alışverişe Devam Et
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-12 mb-3">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+
+                                <div class="col-md-2">
+                                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                    {
+                                        <img src="@item.ImageUrl" class="img-fluid rounded"
+                                             style="height: 120px; object-fit: cover;" alt="@item.ProductName" />
+                                    }
+                                </div>
+
+                                <div class="col-md-3">
+                                    <h5>@item.ProductName</h5>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <p class="mb-0">Birim fiyat</p>
+                                    <strong>@item.Price.ToString("N2") TL</strong>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <p class="mb-2">Adet</p>
+
+                                    <form asp-controller="Cart" asp-action="UpdateQuantity"
+                                          asp-route-productId="@item.ProductId" method="post">
+
+                                        <input type="number" name="quantity" value="@item.Quantity" min="1"
+                                               class="form-control mb-2" />
+
+                                        <button type="submit" class="btn btn-outline-dark btn-sm">
+                                            Güncelle
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <p class="mb-0">Toplam</p>
+                                    <strong>
+                                        @((item.Price * item.Quantity).ToString("N2")) TL
+                                    </strong>
+                                </div>
+
+                                <div class="col-md-1">
+                                    <form asp-controller="Cart" asp-action="RemoveFromCart"
+                                          asp-route-productId="@item.ProductId" method="post">
+
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                                            Sil
+                                        </button>
+                                    </form>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="row justify-content-end mt-4">
+            <div class="col-md-5">
+
+                <div class="card shadow-sm">
+                    <div class="card-body">
+
+                        <h5 class="fw-bold mb-3">İndirim Kuponu</h5>
+
+                        @if (ViewBag.Coupon != null)
+                        {
+                            <div class="alert alert-success">
+                                <strong>@ViewBag.Coupon.Code</strong> kuponu uygulandı.
+
+                                <form asp-controller="Cart" asp-action="RemoveCoupon" method="post" class="mt-2">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        Kuponu Kaldır
+                                    </button>
+                                </form>
+                            </div>
+                        }
+                        else
+                        {
+                            <form asp-controller="Cart" asp-action="ApplyCoupon" method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <div class="input-group">
+                                    <input type="text" name="couponCode" class="form-control"
+                                           placeholder="Kupon kodunuzu giriniz" required />
+
+                                    <button type="submit" class="btn btn-outline-dark">
+                                        Uygula
+                                    </button>
+                                </div>
+                            </form>
+                        }
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Ürünler Toplamı</span>
+                            <strong>@(((decimal)ViewBag.Subtotal).ToString("N2")) TL</strong>
+                        </div>
+
+                        @if ((decimal)ViewBag.Discount > 0)
+                        {
+                            <div class="d-flex justify-content-between mb-2 text-success">
+                                <span>Kupon İndirimi</span>
+                                <strong>
+                                    -@(((decimal)ViewBag.Discount).ToString("N2")) TL
+                                </strong>
+                            </div>
+                        }
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between">
+                            <h5>Genel Toplam</h5>
+                            <h5 class="fw-bold">
+                                @(((decimal)ViewBag.GrandTotal).ToString("N2")) TL
+                            </h5>
+                        </div>
+
+                        <a asp-controller="Checkout" asp-action="Index" class="btn btn-dark w-100 mt-3">
+                            Siparişi Tamamla
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

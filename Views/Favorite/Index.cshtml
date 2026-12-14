@@ -1,0 +1,80 @@
+
+@model List<HEPTEKSTIL.Models.Favorite>
+
+@{
+    ViewData["Title"] = "Favorilerim";
+}
+
+<div class="container py-5">
+    <h2 class="mb-4">♡ Favorilerim</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <h4>Henüz favori ürününüz yok.</h4>
+            <p>Beğendiğiniz ürünleri favorilerinize ekleyebilirsiniz.</p>
+            <a asp-controller="Product"
+               asp-action="Index"
+               class="btn btn-dark mt-3">
+                Ürünleri Keşfet
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var favorite in Model)
+            {
+                @if (favorite.Product != null)
+                {
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="card h-100 shadow-sm border-0">
+
+                            <a asp-controller="Product"
+                               asp-action="Details"
+                               asp-route-id="@favorite.Product.Id">
+                                <img src="@favorite.Product.ImageUrl"
+                                     class="card-img-top"
+                                     alt="@favorite.Product.Name"
+                                     style="height: 260px; object-fit: cover;" />
+                            </a>
+
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    @favorite.Product.Name
+                                </h6>
+
+                                <p class="fw-bold mb-3">
+                                    @favorite.Product.Price.ToString("N2") TL
+                                </p>
+
+                                <div class="d-flex gap-2">
+                                    <a asp-controller="Product"
+                                       asp-action="Details"
+                                       asp-route-id="@favorite.Product.Id"
+                                       class="btn btn-outline-dark btn-sm flex-grow-1">
+                                        İncele
+                                    </a>
+
+                                    <form asp-controller="Favorite"
+                                          asp-action="Toggle"
+                                          method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden"
+                                               name="productId"
+                                               value="@favorite.Product.Id" />
+                                        <button type="submit"
+                                                class="btn btn-outline-danger btn-sm"
+                                                title="Favorilerden çıkar">
+                                            ♥
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    }
+</div>

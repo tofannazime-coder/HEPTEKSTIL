@@ -1,0 +1,538 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating>.form-control-plaintext::placeholder,
+.form-floating>.form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating>.form-control-plaintext:focus::placeholder,
+.form-floating>.form-control:focus::placeholder {
+  text-align: start;
+}
+
+
+
+/* HEP TEKSTİL genel renkleri */
+:root {
+  --hep-dark: #292725;
+  --hep-crema: #f8f6f2;
+  --hep-beige: #e9e2d8;
+  --hep-text: #44403c;
+
+}
+
+/* Genel sayfa görünümü */
+body {
+  background-color: #ffffff;
+  color: var(--hep-text);
+  font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  padding: 18px 0;
+}
+
+.navbar-brand {
+  color: var(--hep-dark) !important;
+  letter-spacing: 2px;
+}
+
+.navbar-nav .nav-link {
+  color: var(--hep-text);
+  font-size: 15px;
+  margin: 0 8px;
+  transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #292725;
+  font-weight: 600;
+}
+
+/* Arama alanı */
+.navbar .form-control {
+  border-radius: 20px;
+  border-color: var(--hep-beige);
+}
+
+.navbar .btn-outline-dark {
+  border-radius: 20px;
+}
+
+/* Genel buton görünümü */
+.btn-dark {
+  background-color: var(--hep-dark);
+  border-color: var(--hep-dark);
+}
+
+.btn-dark:hover {
+  background-color: #51483e;
+  border-color: #51483e;
+}
+
+/* Ürün kartları */
+.card {
+  border: 1px solid #eee9e3;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+.card-title {
+  color: var(--hep-dark);
+  font-size: 16px;
+}
+
+
+/* Ana sayfa banner alanı */
+
+.hero-section {
+  background-color: #f8f6f2;
+  padding: 35px 0;
+  margin-top: 30px;
+  margin-bottom: 50px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.hero-content {
+  padding: 20px 35px;
+}
+
+.hero-content h1 {
+  margin-top: 10px;
+  font-size: 33px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #292725;
+  margin-bottom: 19px;
+}
+
+.hero-content p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #6b625a;
+  margin-bottom: 25px;
+}
+
+.hero-image {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 30px;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .hero-content {
+    padding: 25px;
+    text-align: center;
+  }
+
+  .hero-content h1 {
+    font-size: 30px;
+  }
+
+  .hero-image {
+    height: auto;
+    max-height: 400px;
+  }
+}
+
+
+/* Kategori Kartları */
+.category-card {
+  background-color: #f8f6f2;
+  border: 1px solid #eee8df;
+  border-radius: 12px;
+  padding: 25px 15px;
+  transition: 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.category-card h5 {
+  color: #51483f;
+  font-weight: 600;
+}
+
+
+/* Kategori Fotoğrafları */
+.category-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+
+
+
+/* Giriş ve kayıt butonları */
+.auth-btn {
+  background-color: #f5eee4;
+  color: #594735;
+  border: 1px solid #d8c5ad;
+  border-radius: 8px;
+  font-weight: 500;
+  padding-top: 9px;
+  padding-bottom: 9px;
+  transition: 0.2s ease;
+}
+
+.auth-btn:hover {
+  background-color: #e9dac7;
+  color: #493725;
+  border-color: #c5aa8a;
+}
+
+.auth-btn-register {
+  background-color: #f5eee4;
+}
+
+
+
+
+
+/* HEP TEKSTİL Footer */
+.hep-footer {
+  background-color: #ffffff;
+  color: #333333;
+  margin-top: 50px;
+  border-top: 1px solid #eeeeee;
+}
+
+.footer-brand {
+  color: #222222;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.footer-title {
+  color: #222222;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.footer-text {
+  color: #666666;
+  line-height: 1.8;
+  max-width: 320px;
+}
+
+.footer-links,
+.footer-contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li,
+.footer-contact li {
+  margin-bottom: 12px;
+  color: #666666;
+}
+
+.footer-links a,
+.footer-contact a {
+  color: #666666;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover,
+.footer-contact a:hover {
+  color: #333333;
+}
+
+.footer-divider {
+  border-color: #e5e5e5;
+  margin: 30px 0 20px;
+}
+
+.footer-bottom {
+  color: #888888;
+  font-size: 14px;
+}
+
+
+
+/* Sipariş Yönetimi Sayfası Stilleri */
+
+.orders-page {
+  background: #f6f1e9;
+  min-height: 100vh;
+  padding: 42px 0;
+  color: #51483e;
+}
+
+.orders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.eyebrow {
+  color: #a18b70;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+
+.orders-header h2 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  color: #51483e;
+  margin-bottom: 8px;
+}
+
+.orders-header p {
+  color: #928575;
+  margin: 0;
+  font-size: 14px;
+}
+
+.summary-card {
+  background: #fffdf9;
+  border: 1px solid #e9dfd1;
+  border-radius: 14px;
+  padding: 23px;
+  height: 100%;
+  box-shadow: 0 4px 14px rgba(91, 70, 45, .04);
+}
+
+.summary-label {
+  color: #9b8b79;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.summary-number {
+  color: #625342;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.orders-card {
+  background: #fffdf9;
+  border: 1px solid #e9dfd1;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(91, 70, 45, .05);
+}
+
+.orders-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 24px;
+  border-bottom: 1px solid #eee5d9;
+}
+
+.orders-card-header h5 {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  color: #625342;
+  margin: 0;
+}
+
+.orders-count {
+  color: #8b765c;
+  background: #f3eadf;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.orders-table {
+  margin: 0;
+  vertical-align: middle;
+}
+
+.orders-table thead th {
+  background: #f8f3eb;
+  color: #9b8b79;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+  padding: 17px 15px;
+  border-bottom: 1px solid #eee5d9;
+  white-space: nowrap;
+}
+
+.orders-table tbody td {
+  padding: 18px 15px;
+  border-color: #f0e9df;
+  color: #756858;
+  font-size: 13px;
+}
+
+.orders-table tbody tr:hover {
+  background: #fcf9f4;
+}
+
+.order-number {
+  color: #8a7255;
+  font-weight: 700;
+}
+
+.customer-name {
+  color: #554b40;
+  font-weight: 600;
+}
+
+.order-price {
+  color: #625342;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-pending {
+  background: #f6ead3;
+  color: #9a7135;
+}
+
+.status-preparing {
+  background: #eae5dc;
+  color: #75644e;
+}
+
+.status-shipped {
+  background: #e4eceb;
+  color: #54716c;
+}
+
+.status-delivered {
+  background: #e5eddf;
+  color: #5f7952;
+}
+
+.status-cancelled {
+  background: #f4e3df;
+  color: #a35e52;
+}
+
+.status-select {
+  min-width: 145px;
+  background-color: #fffdf9;
+  border: 1px solid #e6dacb;
+  border-radius: 8px;
+  color: #625342;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.status-select:focus {
+  border-color: #b49a79;
+  box-shadow: 0 0 0 .2rem rgba(180, 154, 121, .15);
+}
+
+.btn-update {
+  background: #8b765c;
+  color: #fffdf9;
+  border: 1px solid #8b765c;
+  border-radius: 8px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.btn-update:hover {
+  background: #716047;
+  border-color: #716047;
+  color: #fff;
+}
+
+.btn-details {
+  color: #806c52;
+  border-color: #cbbba5;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.btn-details:hover {
+  background: #8b765c;
+  border-color: #8b765c;
+  color: #fff;
+}
+
+.empty-orders {
+  padding: 55px 20px;
+  text-align: center;
+  color: #9b8b79;
+}
+
+.empty-orders h5 {
+  color: #625342;
+  font-family: Georgia, serif;
+}
+
+@media (max-width: 768px) {
+  .orders-page {
+    padding: 25px 0;
+  }
+
+  .orders-header h2 {
+    font-size: 26px;
+  }
+
+  .orders-table thead th,
+  .orders-table tbody td {
+    padding: 13px;
+  }
+}
