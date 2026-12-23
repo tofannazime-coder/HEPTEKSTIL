@@ -11,16 +11,16 @@ Uygulama, C# ve ASP.NET Core MVC kullanılarak geliştirilmiştir.
 
 | Teknoloji              | Açıklama 
 
-| C#                     | Backend programlama dili 
-| .NET 10                | Uygulama platformu 
-| ASP.NET Core MVC       | Web uygulaması geliştirme 
-| Entity Framework Core  | Veritabanı işlemleri 
-| SQLite                 | Veritabanı yönetimi 
-| ASP.NET Core Identity  | Kullanıcı üyelik ve kimlik doğrulama 
-| HTML5                  | Sayfa yapısı 
-| CSS3                   | Tasarım ve stillendirme 
-| JavaScript             | Sayfa etkileşimleri 
-| Bootstrap              | Arayüz bileşenleri 
+| C#                     | Backend programlama dili |
+| .NET 10                | Uygulama platformu |
+| ASP.NET Core MVC       | Web uygulaması geliştirme |
+| Entity Framework Core  | Veritabanı işlemleri |
+| SQLite                 | Veritabanı yönetimi |
+| ASP.NET Core Identity  | Kullanıcı üyelik ve kimlik doğrulama |
+| HTML5                  | Sayfa yapısı |
+| CSS3                   | Tasarım ve stillendirme |
+| JavaScript             | Sayfa etkileşimleri |
+| Bootstrap              | Arayüz bileşenleri |
 
 ## Uygulama Özellikleri
 
@@ -50,17 +50,17 @@ Proje içerisinde farklı sorumluluklar ayrı klasörlerde düzenlenmiştir.
 
 | Klasör           | Görevi 
 
-| Controllers      | Kullanıcı isteklerini ve uygulama akışını yönetir. 
-| Models           | Uygulamanın veri modellerini içerir. 
-| ViewModels       | Görünümlere gönderilecek verileri taşır. 
-| DTOs             | Veri aktarım nesnelerini içerir. 
-| Interfaces       | Interface tanımlarını içerir. 
-| Repositories     | Veritabanı erişim işlemlerini yürütür. 
-| Services         | İş mantığını yönetir. 
-| Data             | Veritabanı bağlantısı ve DbContext yapılandırmasını içerir. 
-| Views            | Kullanıcı arayüzlerini içerir. 
-| Migrations       | Veritabanı şema değişikliklerini içerir. 
-| wwwroot          | CSS, JavaScript, görseller ve statik dosyaları içerir. 
+| Controllers      | Kullanıcı isteklerini ve uygulama akışını yönetir. |
+| Models           | Uygulamanın veri modellerini içerir. |
+| ViewModels       | Görünümlere gönderilecek verileri taşır. |
+| DTOs             | Veri aktarım nesnelerini içerir. |
+| Interfaces       | Interface tanımlarını içerir. |
+| Repositories     | Veritabanı erişim işlemlerini yürütür. |
+| Services         | İş mantığını yönetir. |
+| Data             | Veritabanı bağlantısı ve DbContext yapılandırmasını içerir. |
+| Views            | Kullanıcı arayüzlerini içerir. |
+| Migrations       | Veritabanı şema değişikliklerini içerir. |
+| wwwroot          | CSS, JavaScript, görseller ve statik dosyaları içerir. |
 
 ## Kullanılan Yazılım Yaklaşımları
 - Generic Repository Pattern
