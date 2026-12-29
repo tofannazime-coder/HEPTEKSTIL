@@ -24,6 +24,17 @@ Uygulama, C# ve ASP.NET Core MVC kullanılarak geliştirilmiştir.
 
 ## Uygulama Özellikleri
 
+## Şifre Sıfırlama Özelliği
+
+Uygulamada ASP.NET Core Identity kullanılarak şifre sıfırlama işlemi geliştirilmiştir.
+
+- Kullanıcı, kayıtlı e-posta adresini girerek şifre sıfırlama bağlantısı oluşturabilir.
+- Oluşturulan bağlantı üzerinden yeni şifre belirleyebilir.
+- Yeni şifre ve şifre tekrarı kontrol edilir.
+- Şifre başarıyla güncellendiğinde kullanıcıya bilgilendirme ekranı gösterilir.
+
+**Not:** Bu özellik proje testleri kapsamında geliştirilmiştir. Gerçek e-posta gönderimi yapılandırılmadığından şifre sıfırlama bağlantısı test amacıyla uygulama ekranında gösterilmektedir.
+
 ### Müşteri İşlemleri
 
 - Üye olma ve giriş yapma
