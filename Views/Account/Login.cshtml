@@ -37,6 +37,14 @@
                             <span asp-validation-for="Password" class="text-danger"></span>
                         </div>
 
+                        <div class="text-end mb-3">
+                            <a asp-controller="Account"
+                               asp-action="ForgotPassword"
+                               class="text-decoration-none">
+                                Şifremi Unuttum?
+                            </a>
+                        </div>
+
                         <div class="mb-3 form-check">
                             <input asp-for="RememberMe" class="form-check-input" />
                             <label asp-for="RememberMe" class="form-check-label">

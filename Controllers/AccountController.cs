@@ -238,6 +238,103 @@ public class AccountController : Controller
         HttpContext.Session.Remove("Cart_Guest");
     }
 
+
+
+    [HttpGet]
+    public IActionResult ResetPassword(string email, string token)
+    {
+        if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(token))
+        {
+            return BadRequest();
+        }
+
+        var model = new ResetPasswordViewModel
+        {
+            Email = email,
+            Token = token
+        };
+
+        return View(model);
+    }
+
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var user = await _userManager.FindByEmailAsync(model.Email);
+
+        if (user == null)
+        {
+            return NotFound();
+        }
+
+        var result = await _userManager.ResetPasswordAsync(
+            user,
+            model.Token,
+            model.NewPassword
+        );
+
+        if (result.Succeeded)
+        {
+            return View("ResetPasswordSuccess");
+        }
+
+        foreach (var error in result.Errors)
+        {
+            ModelState.AddModelError(string.Empty, error.Description);
+        }
+
+        return View(model);
+    }
+
+
+
+
+    [HttpGet]
+    public IActionResult ForgotPassword()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var user = await _userManager.FindByEmailAsync(model.Email);
+
+        if (user == null)
+        {
+            ModelState.AddModelError(string.Empty, "Bu e-posta adresiyle kayıtlı kullanıcı bulunamadı.");
+            return View(model);
+        }
+
+        var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+
+        var resetLink = Url.Action(
+            "ResetPassword",
+            "Account",
+            new { email = user.Email, token },
+            Request.Scheme
+        );
+
+        ViewBag.ResetLink = resetLink;
+
+        return View("ForgotPasswordConfirmation");
+    }
+
+
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout()
