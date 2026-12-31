@@ -1,5 +1,11 @@
+/* =========================================
+   1. GENEL SAYFA AYARLARI
+========================================= */
+
 html {
   font-size: 14px;
+  position: relative;
+  min-height: 100%;
 }
 
 @media (min-width: 768px) {
@@ -8,21 +14,30 @@ html {
   }
 }
 
+body {
+  margin-bottom: 60px;
+  background-color: #ffffff;
+  color: #44403c;
+  font-family: Arial, sans-serif;
+}
+
+:root {
+  --hep-dark: #292725;
+  --hep-crema: #f8f6f2;
+  --hep-beige: #e9e2d8;
+  --hep-text: #44403c;
+  --hep-brown: #49372b;
+  --hep-light-brown: #80664f;
+}
+
+/* Form odaklanma görünümü */
+
 .btn:focus,
 .btn:active:focus,
 .btn-link.nav-link:focus,
 .form-control:focus,
 .form-check-input:focus {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
-body {
-  margin-bottom: 60px;
 }
 
 .form-floating>.form-control-plaintext::placeholder,
@@ -37,56 +52,240 @@ body {
 }
 
 
+/* =================================
+   HEP TEKSTİL - ÜST MENÜ DÜZENİ
+================================= */
 
-/* HEP TEKSTİL genel renkleri */
-:root {
-  --hep-dark: #292725;
-  --hep-crema: #f8f6f2;
-  --hep-beige: #e9e2d8;
-  --hep-text: #44403c;
-
+.hep-navbar {
+  background-color: #faf7f1;
+  min-height: 82px;
+  padding: 12px 0;
 }
 
-/* Genel sayfa görünümü */
-body {
-  background-color: #ffffff;
-  color: var(--hep-text);
-  font-family: Arial, sans-serif;
+.hep-navbar .container {
+  width: 100%;
+  max-width: none;
+  padding-left: 30px;
+  padding-right: 30px;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 25px;
 }
 
-/* Navbar */
-.navbar {
-  padding: 18px 0;
+/* Logo ve marka yazısı */
+
+.hep-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #49372b !important;
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: 1px;
+
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.navbar-brand {
-  color: var(--hep-dark) !important;
-  letter-spacing: 2px;
+.hep-logo-icon {
+  width: 33px;
+  height: 40px;
+  color: #80664f;
+  flex-shrink: 0;
 }
 
-.navbar-nav .nav-link {
-  color: var(--hep-text);
+.hep-brand:hover {
+  color: #80664f !important;
+}
+
+/* Menü bağlantıları */
+
+.hep-navbar .navbar-collapse {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.hep-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+
+  gap: 28px;
+  margin: 0 auto;
+}
+
+.hep-nav-links .nav-link {
+  color: #382b23;
   font-size: 15px;
-  margin: 0 8px;
-  transition: color 0.3s ease;
+  white-space: nowrap;
+  padding: 8px 0;
 }
 
-.navbar-nav .nav-link:hover {
-  color: #292725;
+/* Arama, sepet ve hesap alanı */
+
+.hep-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.hep-search input {
+  width: 170px;
+  border-radius: 25px;
+}
+
+.hep-icon-button {
+  white-space: nowrap;
+  padding: 9px 15px;
+  font-size: 14px;
+}
+
+/* Tablet ve mobil */
+
+@media (max-width: 991px) {
+  .hep-navbar .container {
+    flex-wrap: wrap;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .hep-navbar .navbar-collapse {
+    flex-basis: 100%;
+  }
+
+  .hep-nav-links {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  .hep-nav-actions {
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+}
+
+/* =========================================
+   3. ANA SAYFA BANNER
+========================================= */
+
+.hep-hero {
+  width: 100%;
+  margin: 22px 0 20px;
+  overflow: hidden;
+  background-color: #e9dfd3;
+}
+
+.hep-hero .carousel-item {
+  position: relative;
+  height: 460px;
+}
+
+.hep-hero-image {
+  display: block;
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+.hep-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+      rgba(229, 215, 200, 0.96) 0%,
+      rgba(229, 215, 200, 0.82) 32%,
+      rgba(229, 215, 200, 0.25) 55%,
+      rgba(229, 215, 200, 0.02) 75%);
+}
+
+.hep-hero-content {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  max-width: 500px;
+  z-index: 2;
+  color: #382b23;
+}
+
+.hep-hero-subtitle {
+  display: block;
+  font-size: 14px;
   font-weight: 600;
+  letter-spacing: 3px;
+  color: #8b6e54;
+  margin-bottom: 18px;
 }
 
-/* Arama alanı */
-.navbar .form-control {
-  border-radius: 20px;
-  border-color: var(--hep-beige);
+.hep-hero-content h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 3.8vw, 54px);
+  font-weight: 400;
+  line-height: 1.18;
+  margin-bottom: 22px;
+  color: #382b23;
 }
 
-.navbar .btn-outline-dark {
-  border-radius: 20px;
+.hep-hero-content p {
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 390px;
+  color: #5c4b3e;
+  margin-bottom: 28px;
 }
 
-/* Genel buton görünümü */
+.hep-hero-button {
+  display: inline-block;
+  padding: 14px 27px;
+  background-color: #49372b;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.hep-hero-button:hover {
+  background-color: #74563f;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Banner okları */
+
+.hep-hero .carousel-control-prev,
+.hep-hero .carousel-control-next {
+  width: 55px;
+  height: 55px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  opacity: 1;
+  margin: 0 25px;
+}
+
+.hep-hero .carousel-control-prev-icon,
+.hep-hero .carousel-control-next-icon {
+  filter: brightness(0.2);
+  width: 20px;
+  height: 20px;
+}
+
+
+/* =========================================
+   4. GENEL BUTONLAR
+========================================= */
+
 .btn-dark {
   background-color: var(--hep-dark);
   border-color: var(--hep-dark);
@@ -97,7 +296,43 @@ body {
   border-color: #51483e;
 }
 
-/* Ürün kartları */
+
+/* =========================================
+   5. KATEGORİ KARTLARI
+========================================= */
+
+.category-card {
+  display: block;
+  background-color: #f8f6f2;
+  border: 1px solid #eee8df;
+  border-radius: 12px;
+  padding: 25px 15px;
+  transition: 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.category-card h5 {
+  color: #51483f;
+  font-weight: 600;
+}
+
+.category-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+
+/* =========================================
+   6. ÜRÜN KARTLARI
+========================================= */
+
 .card {
   border: 1px solid #eee9e3;
   border-radius: 8px;
@@ -116,96 +351,10 @@ body {
 }
 
 
-/* Ana sayfa banner alanı */
+/* =========================================
+   7. GİRİŞ VE KAYIT BUTONLARI
+========================================= */
 
-.hero-section {
-  background-color: #f8f6f2;
-  padding: 35px 0;
-  margin-top: 30px;
-  margin-bottom: 50px;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.hero-content {
-  padding: 20px 35px;
-}
-
-.hero-content h1 {
-  margin-top: 10px;
-  font-size: 33px;
-  font-weight: 700;
-  line-height: 1.25;
-  color: #292725;
-  margin-bottom: 19px;
-}
-
-.hero-content p {
-  font-size: 15px;
-  line-height: 1.8;
-  color: #6b625a;
-  margin-bottom: 25px;
-}
-
-.hero-image {
-  width: 100%;
-  height: 480px;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 30px;
-  display: block;
-}
-
-@media (max-width: 768px) {
-  .hero-content {
-    padding: 25px;
-    text-align: center;
-  }
-
-  .hero-content h1 {
-    font-size: 30px;
-  }
-
-  .hero-image {
-    height: auto;
-    max-height: 400px;
-  }
-}
-
-
-/* Kategori Kartları */
-.category-card {
-  background-color: #f8f6f2;
-  border: 1px solid #eee8df;
-  border-radius: 12px;
-  padding: 25px 15px;
-  transition: 0.3s ease;
-}
-
-.category-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-}
-
-.category-card h5 {
-  color: #51483f;
-  font-weight: 600;
-}
-
-
-/* Kategori Fotoğrafları */
-.category-image {
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-  border-radius: 10px;
-  display: block;
-}
-
-
-
-
-/* Giriş ve kayıt butonları */
 .auth-btn {
   background-color: #f5eee4;
   color: #594735;
@@ -228,10 +377,10 @@ body {
 }
 
 
+/* =========================================
+   8. FOOTER
+========================================= */
 
-
-
-/* HEP TEKSTİL Footer */
 .hep-footer {
   background-color: #ffffff;
   color: #333333;
@@ -294,8 +443,9 @@ body {
 }
 
 
-
-/* Sipariş Yönetimi Sayfası Stilleri */
+/* =========================================
+   9. SİPARİŞ YÖNETİMİ
+========================================= */
 
 .orders-page {
   background: #f6f1e9;
@@ -522,7 +672,69 @@ body {
   font-family: Georgia, serif;
 }
 
+
+/* =========================================
+   10. MOBİL UYUMLULUK
+========================================= */
+
+@media (max-width: 991px) {
+  .hep-navbar .container {
+    flex-wrap: wrap;
+  }
+
+  .hep-navbar .navbar-collapse {
+    flex-basis: 100%;
+  }
+
+  .hep-nav-links {
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .hep-nav-actions {
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+}
+
 @media (max-width: 768px) {
+
+  .hep-hero .carousel-item,
+  .hep-hero-image {
+    height: 420px;
+  }
+
+  .hep-hero-image {
+    object-position: 65% center;
+  }
+
+  .hep-hero-overlay {
+    background: linear-gradient(90deg,
+        rgba(226, 211, 195, 0.94),
+        rgba(226, 211, 195, 0.65));
+  }
+
+  .hep-hero-content {
+    left: 7%;
+    right: 7%;
+    max-width: 90%;
+  }
+
+  .hep-hero-content h1 {
+    font-size: 35px;
+  }
+
+  .hep-hero-content p {
+    font-size: 15px;
+  }
+
+  .hep-hero .carousel-control-prev,
+  .hep-hero .carousel-control-next {
+    width: 38px;
+    height: 38px;
+    margin: 0 8px;
+  }
+
   .orders-page {
     padding: 25px 0;
   }
